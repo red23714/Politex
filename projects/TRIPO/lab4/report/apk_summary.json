@@ -1,0 +1,132 @@
+{
+ "apk": {
+  "name": "Yandex Start",
+  "package": "ru.yandex.searchplugin",
+  "version_name": "26.100",
+  "version_code": "261000113",
+  "min_sdk": 32,
+  "target_sdk": 37,
+  "xapk_sha256": "48820899a296960d62827b3b07687f3d1926da3f668d354243d1242b509242a6",
+  "base_apk_sha256": "d28544000217354f539009a3f67cfd5ebcdebb8241b66f7ad6b08976c31f27b6",
+  "so_count_arm64": 19
+ },
+ "components": {
+  "llama.cpp": {
+   "files": [
+    "libllama.so",
+    "libggml.so",
+    "libggml-base.so",
+    "libggml-cpu.so",
+    "libmtmd.so",
+    "libnative-lib.so"
+   ],
+   "evidence": [
+    "пути исходников /Users/c0o0k1e/projects/other/llama.cpp/src/llama.cpp @ 0x369d6 (libllama.so)",
+    "JNI-бридж Java_ru_yandex_androidkeyboard_llama_NativeBridge_* @ 0x5685 (libnative-lib.so)",
+    "NEEDED libggml.so/libggml-cpu.so/libggml-base.so (readelf -d)",
+    "архитектуры моделей gpt-oss (авг 2025), glm4, qwen3, kimi, lfm2, aLoRA API (сент 2025); нет minimax-m2 (окт 2025) => сборка ~сент 2025"
+   ],
+   "version": "сборка ~сентября 2025 (между 2025-09-05 и 2025-10-31), точный номер недоступен (stripped)",
+   "cve_status": "Недостаточно данных (точная версия не установлена); keywordSearch llama.cpp = 59 CVE"
+  },
+  "chromium_browser": {
+   "files": [
+    "libyandexbrowser.so"
+   ],
+   "evidence": [
+    "строка Chrome/152.0.7977.170 @ 0x421ee5",
+    "Yandex-версии 152.0.7977.152/170 (grep)",
+    "v8/8520",
+    "пути third_party: boringssl, skia, blink, angle, abseil, protobuf, perfetto..."
+   ],
+   "version": "Chromium 152.0.7977 (152.0.7977.152/.170), V8 8520 => V8 13.9",
+   "cve_count": 2035,
+   "cve_status": "Подтверждена (по CPE google:chrome 152.0.7977)"
+  },
+  "expat": {
+   "files": [
+    "libNativeFormats-v4.so"
+   ],
+   "evidence": [
+    "строка expat_2.2.5 @ 0xa5f68",
+    "символы XML_ExpatVersion/XML_ExpatVersionInfo @ 0x5b0f8",
+    "строки EXPAT_ENTROPY_DEBUG, XML_DTD"
+   ],
+   "version": "2.2.5",
+   "cve_count": 54,
+   "critical": [
+    "CVE-2016-0718 (9.8)",
+    "CVE-2022-22822..22827 (9.8)"
+   ],
+   "fix_commit": "libexpat/libexpat 919a2bec5e12e6285031308e6da86f250b21d166 (PR #539, 2022-01-13, фикс CVE-2022-22822..22827)",
+   "cve_status": "Подтверждена"
+  },
+  "sqlite": {
+   "files": [
+    "libyandexbrowser.so"
+   ],
+   "evidence": [
+    "строка 3.53.2 @ 0xc29216 (рядом с keyword-таблицей SQLite и 'SQLite format 3' @ 0xc29d6a)",
+    "Sqlite.Migration.History и др. строковые улики"
+   ],
+   "version": "3.53.2",
+   "cve_count": 12,
+   "critical": [
+    "CVE-2026-119373/119374/119379 (8.5, FTS5/session)"
+   ],
+   "cve_status": "Подтверждена (исправлены в 3.54.0; уязвимый код присутствует)"
+  },
+  "libjpeg_turbo": {
+   "files": [
+    "libyandexbrowser.so"
+   ],
+   "evidence": [
+    "строка libjpeg-turbo version 3.1.0 (build ) @ 0x503452",
+    "Copyright (C) 1991-2024 The libjpeg-turbo Project @ 0x10abb6"
+   ],
+   "version": "3.1.0",
+   "cve_count": 0,
+   "cve_status": "Не применима (актуальная версия)"
+  },
+  "zlib": {
+   "files": [
+    "libyandexbrowser.so"
+   ],
+   "evidence": [
+    "строка 1.3.2.1-motley @ 0x723bd"
+   ],
+   "version": "1.3.2.1-motley (chromium)",
+   "cve_count": 0,
+   "cve_status": "Не применима"
+  },
+  "crashpad": {
+   "files": [
+    "libcrashpad_handler_trampoline.so"
+   ],
+   "evidence": [
+    "CrashpadHandlerMain @ 0x885",
+    "JNI trampoline"
+   ],
+   "version": "не определена (stripped)",
+   "cve_status": "Недостаточно данных"
+  },
+  "fbreader": {
+   "files": [
+    "libNativeFormats-v4.so",
+    "libDeflatingDecompressor-v3.so",
+    "libLineBreak-v2.so"
+   ],
+   "evidence": [
+    "Java_org_fbreader_text_* JNI @ 0x2e938",
+    "Java_org_amse_ys_zip_DeflatingDecompressor_* @ 0x3941",
+    "Java_org_vimgadgets_linebreak_LineBreaker_* @ 0x685"
+   ],
+   "version": "FBReader NativeFormats v4 (org.fbreader / geometer)",
+   "cve_status": "Недостаточно данных (версия не пиннится)"
+  }
+ },
+ "auto_scan": {
+  "binarysniffer_1_11_2": "15 компонентов (много ложных: Prop-Types, wolfSSL и т.п.), итог в /tmp/opencode/apk_scan/bs.json",
+  "cve_bin_tool_3_4": "libexpat 2.2.5 (54), sqlite 3.53.2 (12), libjpeg 6b (1 — ложное, реально libjpeg-turbo 3.1.0)"
+ }
+}

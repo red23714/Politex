@@ -1,0 +1,1761 @@
+{
+  "results": {
+    "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libLineBreak-v2.so": {
+      "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libLineBreak-v2.so",
+      "file_size": 35256,
+      "file_type": "binary",
+      "matches": [],
+      "analysis_time": 0.007,
+      "features_extracted": 88,
+      "confidence_threshold": 0.5,
+      "error": null,
+      "timestamp": "2026-12-01T01:42:45.895857",
+      "summary": {
+        "total_matches": 0,
+        "high_confidence_matches": 0,
+        "unique_components": 0,
+        "licenses": []
+      }
+    },
+    "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libDeflatingDecompressor-v3.so": {
+      "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libDeflatingDecompressor-v3.so",
+      "file_size": 254200,
+      "file_type": "binary",
+      "matches": [
+        {
+          "component": "libunwind",
+          "ecosystem": "native",
+          "confidence": 0.72,
+          "license": "MIT",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 2,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libDeflatingDecompressor-v3.so",
+            "confidence_score": "72.0%",
+            "matched_patterns": [
+              {
+                "pattern": "_unwind_resume",
+                "matched_string": "_unwind_resume",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "libunwind",
+                "matched_string": "libunwind: %s - %s",
+                "confidence": 0.5599999999999999
+              }
+            ]
+          }
+        },
+        {
+          "component": "GNU C Compiler and C Libraries",
+          "ecosystem": "native",
+          "confidence": 0.58,
+          "license": "GCC-exception-3.1",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 1,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libDeflatingDecompressor-v3.so",
+            "confidence_score": "58.0%",
+            "matched_patterns": [
+              {
+                "pattern": "__cxxabiv1",
+                "matched_string": "_ztin10__cxxabiv116__enum_type_infoe",
+                "confidence": 0.5599999999999999
+              }
+            ]
+          }
+        }
+      ],
+      "analysis_time": 0.037,
+      "features_extracted": 1451,
+      "confidence_threshold": 0.5,
+      "error": null,
+      "timestamp": "2026-12-01T01:42:46.021074",
+      "summary": {
+        "total_matches": 2,
+        "high_confidence_matches": 0,
+        "unique_components": 2,
+        "licenses": [
+          "MIT",
+          "GCC-exception-3.1"
+        ]
+      }
+    },
+    "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libabt-native-android.so": {
+      "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libabt-native-android.so",
+      "file_size": 774496,
+      "file_type": "binary",
+      "matches": [
+        {
+          "component": "libunwind",
+          "ecosystem": "native",
+          "confidence": 0.72,
+          "license": "MIT",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 2,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libabt-native-android.so",
+            "confidence_score": "72.0%",
+            "matched_patterns": [
+              {
+                "pattern": "_unwind_resume",
+                "matched_string": "_unwind_resume",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "libunwind",
+                "matched_string": "libunwind: %s - %s",
+                "confidence": 0.5599999999999999
+              }
+            ]
+          }
+        },
+        {
+          "component": "GNU C Compiler and C Libraries",
+          "ecosystem": "native",
+          "confidence": 0.58,
+          "license": "GCC-exception-3.1",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 1,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libabt-native-android.so",
+            "confidence_score": "58.0%",
+            "matched_patterns": [
+              {
+                "pattern": "__cxxabiv1",
+                "matched_string": "n10__cxxabiv116__shim_type_infoe",
+                "confidence": 0.5599999999999999
+              }
+            ]
+          }
+        }
+      ],
+      "analysis_time": 0.065,
+      "features_extracted": 2814,
+      "confidence_threshold": 0.5,
+      "error": null,
+      "timestamp": "2026-12-01T01:42:46.323558",
+      "summary": {
+        "total_matches": 2,
+        "high_confidence_matches": 0,
+        "unique_components": 2,
+        "licenses": [
+          "MIT",
+          "GCC-exception-3.1"
+        ]
+      }
+    },
+    "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libandroidx.graphics.path.so": {
+      "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libandroidx.graphics.path.so",
+      "file_size": 10096,
+      "file_type": "binary",
+      "matches": [],
+      "analysis_time": 0.013,
+      "features_extracted": 96,
+      "confidence_threshold": 0.5,
+      "error": null,
+      "timestamp": "2026-12-01T01:42:46.422661",
+      "summary": {
+        "total_matches": 0,
+        "high_confidence_matches": 0,
+        "unique_components": 0,
+        "licenses": []
+      }
+    },
+    "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libNativeFormats-v4.so": {
+      "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libNativeFormats-v4.so",
+      "file_size": 2184640,
+      "file_type": "binary",
+      "matches": [
+        {
+          "component": "Expat",
+          "ecosystem": "native",
+          "confidence": 1.0,
+          "license": "MIT",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 16,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libNativeFormats-v4.so",
+            "confidence_score": "100.0%",
+            "matched_patterns": [
+              {
+                "pattern": "http://www.w3.org/xml/1998/namespace",
+                "matched_string": "http://www.w3.org/xml/1998/namespace",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "incomplete markup in parameter entity",
+                "matched_string": "incomplete markup in parameter entity",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "reference to invalid character number",
+                "matched_string": "reference to invalid character number",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "xml=http://www.w3.org/xml/1998/namespace",
+                "matched_string": "xml=http://www.w3.org/xml/1998/namespace",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "reference to external entity in attribute",
+                "matched_string": "reference to external entity in attribute",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "_internal_trim_to_complete_utf8_characters",
+                "matched_string": "_internal_trim_to_complete_utf8_characters",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "cannot suspend in external parameter entity",
+                "matched_string": "cannot suspend in external parameter entity",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "cannot change setting once parsing has begun",
+                "matched_string": "cannot change setting once parsing has begun",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "error in processing external entity reference",
+                "matched_string": "error in processing external entity reference",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "xml or text declaration not at start of entity",
+                "matched_string": "xml or text declaration not at start of entity",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "encoding specified in xml declaration is incorrect",
+                "matched_string": "encoding specified in xml declaration is incorrect",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "unexpected parser state - please send a bug report",
+                "matched_string": "unexpected parser state - please send a bug report",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "requested feature requires xml_dtd support in expat",
+                "matched_string": "requested feature requires xml_dtd support in expat",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "reserved prefix (xmlns) must not be declared or undeclared",
+                "matched_string": "reserved prefix (xmlns) must not be declared or undeclared",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "prefix must not be bound to one of the reserved namespace names",
+                "matched_string": "prefix must not be bound to one of the reserved namespace names",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "reserved prefix (xml) must not be undeclared or bound to another namespace name",
+                "matched_string": "reserved prefix (xml) must not be undeclared or bound to another namespace name",
+                "confidence": 0.8
+              }
+            ]
+          }
+        },
+        {
+          "component": "libunwind",
+          "ecosystem": "native",
+          "confidence": 0.72,
+          "license": "MIT",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 2,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libNativeFormats-v4.so",
+            "confidence_score": "72.0%",
+            "matched_patterns": [
+              {
+                "pattern": "_unwind_resume",
+                "matched_string": "_unwind_resume",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "libunwind",
+                "matched_string": "libunwind: %s - %s",
+                "confidence": 0.5599999999999999
+              }
+            ]
+          }
+        },
+        {
+          "component": "GNU C Compiler and C Libraries",
+          "ecosystem": "native",
+          "confidence": 0.58,
+          "license": "GCC-exception-3.1",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 1,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libNativeFormats-v4.so",
+            "confidence_score": "58.0%",
+            "matched_patterns": [
+              {
+                "pattern": "__cxxabiv1",
+                "matched_string": "_ztin10__cxxabiv116__enum_type_infoe",
+                "confidence": 0.5599999999999999
+              }
+            ]
+          }
+        }
+      ],
+      "analysis_time": 0.28,
+      "features_extracted": 12032,
+      "confidence_threshold": 0.5,
+      "error": null,
+      "timestamp": "2026-12-01T01:42:46.461016",
+      "summary": {
+        "total_matches": 3,
+        "high_confidence_matches": 1,
+        "unique_components": 3,
+        "licenses": [
+          "MIT",
+          "GCC-exception-3.1"
+        ]
+      }
+    },
+    "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libcrashpad_handler_trampoline.so": {
+      "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libcrashpad_handler_trampoline.so",
+      "file_size": 6584,
+      "file_type": "binary",
+      "matches": [],
+      "analysis_time": 0.007,
+      "features_extracted": 70,
+      "confidence_threshold": 0.5,
+      "error": null,
+      "timestamp": "2026-12-01T01:42:46.469104",
+      "summary": {
+        "total_matches": 0,
+        "high_confidence_matches": 0,
+        "unique_components": 0,
+        "licenses": []
+      }
+    },
+    "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libdatastore_shared_counter.so": {
+      "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libdatastore_shared_counter.so",
+      "file_size": 7112,
+      "file_type": "binary",
+      "matches": [],
+      "analysis_time": 0.006,
+      "features_extracted": 83,
+      "confidence_threshold": 0.5,
+      "error": null,
+      "timestamp": "2026-12-01T01:42:46.544796",
+      "summary": {
+        "total_matches": 0,
+        "high_confidence_matches": 0,
+        "unique_components": 0,
+        "licenses": []
+      }
+    },
+    "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libggml-base.so": {
+      "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libggml-base.so",
+      "file_size": 568200,
+      "file_type": "binary",
+      "matches": [
+        {
+          "component": "TensorFlow-Native@2.0",
+          "ecosystem": "native",
+          "confidence": 0.87,
+          "license": "Apache-2.0",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 1,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libggml-base.so",
+            "confidence_score": "87.0%",
+            "matched_patterns": [
+              {
+                "pattern": "relu",
+                "matched_string": "relu",
+                "confidence": 0.85
+              }
+            ]
+          }
+        },
+        {
+          "component": "libunwind",
+          "ecosystem": "native",
+          "confidence": 0.72,
+          "license": "MIT",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 2,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libggml-base.so",
+            "confidence_score": "72.0%",
+            "matched_patterns": [
+              {
+                "pattern": "_unwind_resume",
+                "matched_string": "_unwind_resume",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "libunwind",
+                "matched_string": "libunwind: %s - %s",
+                "confidence": 0.5599999999999999
+              }
+            ]
+          }
+        },
+        {
+          "component": "GNU C Compiler and C Libraries",
+          "ecosystem": "native",
+          "confidence": 0.58,
+          "license": "GCC-exception-3.1",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 1,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libggml-base.so",
+            "confidence_score": "58.0%",
+            "matched_patterns": [
+              {
+                "pattern": "__cxxabiv1",
+                "matched_string": "n10__cxxabiv116__shim_type_infoe",
+                "confidence": 0.5599999999999999
+              }
+            ]
+          }
+        }
+      ],
+      "analysis_time": 0.093,
+      "features_extracted": 3576,
+      "confidence_threshold": 0.5,
+      "error": null,
+      "timestamp": "2026-12-01T01:42:46.859642",
+      "summary": {
+        "total_matches": 3,
+        "high_confidence_matches": 1,
+        "unique_components": 3,
+        "licenses": [
+          "MIT",
+          "GCC-exception-3.1",
+          "Apache-2.0"
+        ]
+      }
+    },
+    "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libbarhopper_v3.so": {
+      "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libbarhopper_v3.so",
+      "file_size": 4946720,
+      "file_type": "binary",
+      "matches": [
+        {
+          "component": "TensorFlow-Native@2.0",
+          "ecosystem": "native",
+          "confidence": 0.814,
+          "license": "Apache-2.0",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 5,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libbarhopper_v3.so",
+            "confidence_score": "81.4%",
+            "matched_patterns": [
+              {
+                "pattern": "relu",
+                "matched_string": "relu",
+                "confidence": 0.85
+              },
+              {
+                "pattern": "conv2d",
+                "matched_string": "conv2d hwc2chw",
+                "confidence": 0.68
+              },
+              {
+                "pattern": "matmul",
+                "matched_string": "batch_matmul",
+                "confidence": 0.68
+              },
+              {
+                "pattern": "conv2d",
+                "matched_string": "conv2d hwc2chw",
+                "confidence": 0.68
+              },
+              {
+                "pattern": "maxpool",
+                "matched_string": "maxpoolingwithargmax2d",
+                "confidence": 0.68
+              }
+            ]
+          }
+        },
+        {
+          "component": "PyTorch-Native@2.0",
+          "ecosystem": "native",
+          "confidence": 0.74,
+          "license": "BSD-3-Clause",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 1,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libbarhopper_v3.so",
+            "confidence_score": "74.0%",
+            "matched_patterns": [
+              {
+                "pattern": "_metadata",
+                "matched_string": "conversion_metadata",
+                "confidence": 0.7200000000000001
+              }
+            ]
+          }
+        },
+        {
+          "component": "libunwind",
+          "ecosystem": "native",
+          "confidence": 0.72,
+          "license": "MIT",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 2,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libbarhopper_v3.so",
+            "confidence_score": "72.0%",
+            "matched_patterns": [
+              {
+                "pattern": "_unwind_resume",
+                "matched_string": "_unwind_resume",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "libunwind",
+                "matched_string": "libunwind: %s - %s",
+                "confidence": 0.5599999999999999
+              }
+            ]
+          }
+        },
+        {
+          "component": "TensorFlow Lite",
+          "ecosystem": "native",
+          "confidence": 0.7,
+          "license": "Apache-2.0",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 3,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libbarhopper_v3.so",
+            "confidence_score": "70.0%",
+            "matched_patterns": [
+              {
+                "pattern": "tfliteuint8",
+                "matched_string": "(input_to_forget_weights->type == ktflitefloat32) || (input_to_forget_weights->type == ktfliteint8) || (input_to_forget_weights->type == ktfliteuint8)",
+                "confidence": 0.6400000000000001
+              },
+              {
+                "pattern": "tfliteint32",
+                "matched_string": "(bias->type == ktfliteint32) || (bias->type == ktfliteint64)",
+                "confidence": 0.6400000000000001
+              },
+              {
+                "pattern": "tflitefloat32",
+                "matched_string": "(input_to_forget_weights->type == ktflitefloat32) || (input_to_forget_weights->type == ktfliteint8) || (input_to_forget_weights->type == ktfliteuint8)",
+                "confidence": 0.6400000000000001
+              }
+            ]
+          }
+        },
+        {
+          "component": "GNU C Compiler and C Libraries",
+          "ecosystem": "native",
+          "confidence": 0.58,
+          "license": "GCC-exception-3.1",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 1,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libbarhopper_v3.so",
+            "confidence_score": "58.0%",
+            "matched_patterns": [
+              {
+                "pattern": "__cxxabiv1",
+                "matched_string": "n10__cxxabiv116__shim_type_infoe",
+                "confidence": 0.5599999999999999
+              }
+            ]
+          }
+        }
+      ],
+      "analysis_time": 0.153,
+      "features_extracted": 11559,
+      "confidence_threshold": 0.5,
+      "error": null,
+      "timestamp": "2026-12-01T01:42:47.002891",
+      "summary": {
+        "total_matches": 5,
+        "high_confidence_matches": 1,
+        "unique_components": 5,
+        "licenses": [
+          "MIT",
+          "GCC-exception-3.1",
+          "BSD-3-Clause",
+          "Apache-2.0"
+        ]
+      }
+    },
+    "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libggml-cpu.so": {
+      "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libggml-cpu.so",
+      "file_size": 497088,
+      "file_type": "binary",
+      "matches": [
+        {
+          "component": "libunwind",
+          "ecosystem": "native",
+          "confidence": 0.72,
+          "license": "MIT",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 2,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libggml-cpu.so",
+            "confidence_score": "72.0%",
+            "matched_patterns": [
+              {
+                "pattern": "_unwind_resume",
+                "matched_string": "_unwind_resume",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "libunwind",
+                "matched_string": "libunwind: %s - %s",
+                "confidence": 0.5599999999999999
+              }
+            ]
+          }
+        },
+        {
+          "component": "TensorFlow-Native@2.0",
+          "ecosystem": "native",
+          "confidence": 0.7,
+          "license": "Apache-2.0",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 1,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libggml-cpu.so",
+            "confidence_score": "70.0%",
+            "matched_patterns": [
+              {
+                "pattern": "matmul",
+                "matched_string": "ggml_cpu_has_matmul_int8",
+                "confidence": 0.68
+              }
+            ]
+          }
+        },
+        {
+          "component": "GNU C Compiler and C Libraries",
+          "ecosystem": "native",
+          "confidence": 0.58,
+          "license": "GCC-exception-3.1",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 1,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libggml-cpu.so",
+            "confidence_score": "58.0%",
+            "matched_patterns": [
+              {
+                "pattern": "__cxxabiv1",
+                "matched_string": "n10__cxxabiv116__shim_type_infoe",
+                "confidence": 0.5599999999999999
+              }
+            ]
+          }
+        }
+      ],
+      "analysis_time": 0.022,
+      "features_extracted": 1718,
+      "confidence_threshold": 0.5,
+      "error": null,
+      "timestamp": "2026-12-01T01:42:47.054343",
+      "summary": {
+        "total_matches": 3,
+        "high_confidence_matches": 0,
+        "unique_components": 3,
+        "licenses": [
+          "MIT",
+          "GCC-exception-3.1",
+          "Apache-2.0"
+        ]
+      }
+    },
+    "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libggml.so": {
+      "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libggml.so",
+      "file_size": 227048,
+      "file_type": "binary",
+      "matches": [
+        {
+          "component": "libunwind",
+          "ecosystem": "native",
+          "confidence": 0.72,
+          "license": "MIT",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 2,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libggml.so",
+            "confidence_score": "72.0%",
+            "matched_patterns": [
+              {
+                "pattern": "_unwind_resume",
+                "matched_string": "_unwind_resume",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "libunwind",
+                "matched_string": "libunwind: %s - %s",
+                "confidence": 0.5599999999999999
+              }
+            ]
+          }
+        },
+        {
+          "component": "GNU C Compiler and C Libraries",
+          "ecosystem": "native",
+          "confidence": 0.58,
+          "license": "GCC-exception-3.1",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 1,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libggml.so",
+            "confidence_score": "58.0%",
+            "matched_patterns": [
+              {
+                "pattern": "__cxxabiv1",
+                "matched_string": "n10__cxxabiv116__shim_type_infoe",
+                "confidence": 0.5599999999999999
+              }
+            ]
+          }
+        }
+      ],
+      "analysis_time": 0.015,
+      "features_extracted": 1012,
+      "confidence_threshold": 0.5,
+      "error": null,
+      "timestamp": "2026-12-01T01:42:47.085913",
+      "summary": {
+        "total_matches": 2,
+        "high_confidence_matches": 0,
+        "unique_components": 2,
+        "licenses": [
+          "MIT",
+          "GCC-exception-3.1"
+        ]
+      }
+    },
+    "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libimage_processing_util_jni.so": {
+      "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libimage_processing_util_jni.so",
+      "file_size": 32544,
+      "file_type": "binary",
+      "matches": [],
+      "analysis_time": 0.007,
+      "features_extracted": 164,
+      "confidence_threshold": 0.5,
+      "error": null,
+      "timestamp": "2026-12-01T01:42:47.095579",
+      "summary": {
+        "total_matches": 0,
+        "high_confidence_matches": 0,
+        "unique_components": 0,
+        "licenses": []
+      }
+    },
+    "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libmtmd.so": {
+      "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libmtmd.so",
+      "file_size": 743608,
+      "file_type": "binary",
+      "matches": [
+        {
+          "component": "SafeTensors-PyTorch@2.0",
+          "ecosystem": "native",
+          "confidence": 0.74,
+          "license": "Apache-2.0",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 1,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libmtmd.so",
+            "confidence_score": "74.0%",
+            "matched_patterns": [
+              {
+                "pattern": "fc.weight",
+                "matched_string": "mm.model.fc.weight",
+                "confidence": 0.7200000000000001
+              }
+            ]
+          }
+        },
+        {
+          "component": "libunwind",
+          "ecosystem": "native",
+          "confidence": 0.72,
+          "license": "MIT",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 2,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libmtmd.so",
+            "confidence_score": "72.0%",
+            "matched_patterns": [
+              {
+                "pattern": "_unwind_resume",
+                "matched_string": "_unwind_resume",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "libunwind",
+                "matched_string": "libunwind: %s - %s",
+                "confidence": 0.5599999999999999
+              }
+            ]
+          }
+        },
+        {
+          "component": "GNU C Compiler and C Libraries",
+          "ecosystem": "native",
+          "confidence": 0.58,
+          "license": "GCC-exception-3.1",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 1,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libmtmd.so",
+            "confidence_score": "58.0%",
+            "matched_patterns": [
+              {
+                "pattern": "__cxxabiv1",
+                "matched_string": "n10__cxxabiv116__shim_type_infoe",
+                "confidence": 0.5599999999999999
+              }
+            ]
+          }
+        }
+      ],
+      "analysis_time": 0.059,
+      "features_extracted": 2827,
+      "confidence_threshold": 0.5,
+      "error": null,
+      "timestamp": "2026-12-01T01:42:47.279433",
+      "summary": {
+        "total_matches": 3,
+        "high_confidence_matches": 0,
+        "unique_components": 3,
+        "licenses": [
+          "MIT",
+          "GCC-exception-3.1",
+          "Apache-2.0"
+        ]
+      }
+    },
+    "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libnative-lib.so": {
+      "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libnative-lib.so",
+      "file_size": 303848,
+      "file_type": "binary",
+      "matches": [
+        {
+          "component": "libunwind",
+          "ecosystem": "native",
+          "confidence": 0.72,
+          "license": "MIT",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 2,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libnative-lib.so",
+            "confidence_score": "72.0%",
+            "matched_patterns": [
+              {
+                "pattern": "_unwind_resume",
+                "matched_string": "_unwind_resume",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "libunwind",
+                "matched_string": "libunwind: %s - %s",
+                "confidence": 0.5599999999999999
+              }
+            ]
+          }
+        },
+        {
+          "component": "GNU C Compiler and C Libraries",
+          "ecosystem": "native",
+          "confidence": 0.58,
+          "license": "GCC-exception-3.1",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 1,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libnative-lib.so",
+            "confidence_score": "58.0%",
+            "matched_patterns": [
+              {
+                "pattern": "__cxxabiv1",
+                "matched_string": "_ztin10__cxxabiv116__enum_type_infoe",
+                "confidence": 0.5599999999999999
+              }
+            ]
+          }
+        }
+      ],
+      "analysis_time": 0.062,
+      "features_extracted": 2173,
+      "confidence_threshold": 0.5,
+      "error": null,
+      "timestamp": "2026-12-01T01:42:47.416700",
+      "summary": {
+        "total_matches": 2,
+        "high_confidence_matches": 0,
+        "unique_components": 2,
+        "licenses": [
+          "MIT",
+          "GCC-exception-3.1"
+        ]
+      }
+    },
+    "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libllama.so": {
+      "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libllama.so",
+      "file_size": 1688560,
+      "file_type": "binary",
+      "matches": [
+        {
+          "component": "SafeTensors-PyTorch@2.0",
+          "ecosystem": "native",
+          "confidence": 0.74,
+          "license": "Apache-2.0",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 1,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libllama.so",
+            "confidence_score": "74.0%",
+            "matched_patterns": [
+              {
+                "pattern": "classifier.",
+                "matched_string": "%s.classifier.output_labels",
+                "confidence": 0.7200000000000001
+              }
+            ]
+          }
+        },
+        {
+          "component": "libunwind",
+          "ecosystem": "native",
+          "confidence": 0.72,
+          "license": "MIT",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 2,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libllama.so",
+            "confidence_score": "72.0%",
+            "matched_patterns": [
+              {
+                "pattern": "_unwind_resume",
+                "matched_string": "_unwind_resume",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "libunwind",
+                "matched_string": "libunwind: %s - %s",
+                "confidence": 0.5599999999999999
+              }
+            ]
+          }
+        },
+        {
+          "component": "GNU C Compiler and C Libraries",
+          "ecosystem": "native",
+          "confidence": 0.58,
+          "license": "GCC-exception-3.1",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 1,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libllama.so",
+            "confidence_score": "58.0%",
+            "matched_patterns": [
+              {
+                "pattern": "__cxxabiv1",
+                "matched_string": "n10__cxxabiv116__shim_type_infoe",
+                "confidence": 0.5599999999999999
+              }
+            ]
+          }
+        }
+      ],
+      "analysis_time": 0.128,
+      "features_extracted": 5547,
+      "confidence_threshold": 0.5,
+      "error": null,
+      "timestamp": "2026-12-01T01:42:47.416757",
+      "summary": {
+        "total_matches": 3,
+        "high_confidence_matches": 0,
+        "unique_components": 3,
+        "licenses": [
+          "MIT",
+          "GCC-exception-3.1",
+          "Apache-2.0"
+        ]
+      }
+    },
+    "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libsearchapp-arcadia.so": {
+      "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libsearchapp-arcadia.so",
+      "file_size": 10924576,
+      "file_type": "binary",
+      "matches": [
+        {
+          "component": "TensorFlow-Native@2.0",
+          "ecosystem": "native",
+          "confidence": 0.9217,
+          "license": "Apache-2.0",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 6,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libsearchapp-arcadia.so",
+            "confidence_score": "92.2%",
+            "matched_patterns": [
+              {
+                "pattern": "batch_normalization",
+                "matched_string": "batch_normalization",
+                "confidence": 0.9
+              },
+              {
+                "pattern": "relu",
+                "matched_string": "relu",
+                "confidence": 0.85
+              },
+              {
+                "pattern": "conv2d",
+                "matched_string": "conv2d",
+                "confidence": 0.85
+              },
+              {
+                "pattern": "conv2d",
+                "matched_string": "conv2d",
+                "confidence": 0.85
+              },
+              {
+                "pattern": "matmul",
+                "matched_string": "/place/sandbox-data/tasks/6/8/4355031086/__fuse/mount_path_bf6d2203-fa2a-4cf3-a497-8ebda7d76691/contrib/libs/opencv/modules/core/src/matmul.dispatch.cpp",
+                "confidence": 0.68
+              },
+              {
+                "pattern": "maxpool",
+                "matched_string": "failed to delegate custom(maxpoolingwithargmax2d) node #%d",
+                "confidence": 0.68
+              }
+            ]
+          }
+        },
+        {
+          "component": "PCRE2",
+          "ecosystem": "native",
+          "confidence": 0.82,
+          "license": "BSD-3-Clause",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 1,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libsearchapp-arcadia.so",
+            "confidence_score": "82.0%",
+            "matched_patterns": [
+              {
+                "pattern": "(*mark) must have an argument",
+                "matched_string": "(*mark) must have an argument",
+                "confidence": 0.8
+              }
+            ]
+          }
+        },
+        {
+          "component": "WebP",
+          "ecosystem": "native",
+          "confidence": 0.82,
+          "license": "BSD-3-Clause",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 1,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libsearchapp-arcadia.so",
+            "confidence_score": "82.0%",
+            "matched_patterns": [
+              {
+                "pattern": "!\"#$%&'()*+,-./0123456789:;<=>?@abcdefghijklmnopqrstuvwxyz[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+                "matched_string": "!\"#$%&'()*+,-./0123456789:;<=>?@abcdefghijklmnopqrstuvwxyz[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+                "confidence": 0.8
+              }
+            ]
+          }
+        },
+        {
+          "component": "SafeTensors-PyTorch@2.0",
+          "ecosystem": "native",
+          "confidence": 0.76,
+          "license": "Apache-2.0",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 2,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libsearchapp-arcadia.so",
+            "confidence_score": "76.0%",
+            "matched_patterns": [
+              {
+                "pattern": "features.",
+                "matched_string": "/place/sandbox-data/tasks/6/8/4355031086/__fuse/mount_path_bf6d2203-fa2a-4cf3-a497-8ebda7d76691/keyboard/swipe/lib/decoders/rnnt/features.cpp",
+                "confidence": 0.7200000000000001
+              },
+              {
+                "pattern": "classifier.",
+                "matched_string": "/place/sandbox-data/tasks/6/8/4355031086/__fuse/mount_path_bf6d2203-fa2a-4cf3-a497-8ebda7d76691/catboost/yandex_specific/cern_lhcb/zero_copy_classifier/zero_copy_classifier.cpp",
+                "confidence": 0.7200000000000001
+              }
+            ]
+          }
+        },
+        {
+          "component": "PyTorch-Native@2.0",
+          "ecosystem": "native",
+          "confidence": 0.74,
+          "license": "BSD-3-Clause",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 1,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libsearchapp-arcadia.so",
+            "confidence_score": "74.0%",
+            "matched_patterns": [
+              {
+                "pattern": "_metadata",
+                "matched_string": "conversion_metadata",
+                "confidence": 0.7200000000000001
+              }
+            ]
+          }
+        },
+        {
+          "component": "libunwind",
+          "ecosystem": "native",
+          "confidence": 0.72,
+          "license": "MIT",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 2,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libsearchapp-arcadia.so",
+            "confidence_score": "72.0%",
+            "matched_patterns": [
+              {
+                "pattern": "_unwind_resume",
+                "matched_string": "_unwind_resume",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "libunwind",
+                "matched_string": "libunwind: %s - %s",
+                "confidence": 0.5599999999999999
+              }
+            ]
+          }
+        },
+        {
+          "component": "TensorFlow Lite",
+          "ecosystem": "native",
+          "confidence": 0.7,
+          "license": "Apache-2.0",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 3,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libsearchapp-arcadia.so",
+            "confidence_score": "70.0%",
+            "matched_patterns": [
+              {
+                "pattern": "tfliteuint8",
+                "matched_string": "data_type == ktflitefloat32 || data_type == ktfliteuint8 || data_type == ktfliteint8 || data_type == ktfliteint16",
+                "confidence": 0.6400000000000001
+              },
+              {
+                "pattern": "tfliteint32",
+                "matched_string": "(bias->type == ktfliteint32) || (bias->type == ktfliteint64)",
+                "confidence": 0.6400000000000001
+              },
+              {
+                "pattern": "tflitefloat32",
+                "matched_string": "condition violated: `bodyinterpreter->tensor(input)->type == ktflitefloat32'",
+                "confidence": 0.6400000000000001
+              }
+            ]
+          }
+        },
+        {
+          "component": "OpenCV@3.2.0",
+          "ecosystem": "native",
+          "confidence": 0.7,
+          "license": "BSD-3-Clause",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 1,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libsearchapp-arcadia.so",
+            "confidence_score": "70.0%",
+            "matched_patterns": [
+              {
+                "pattern": "opencv_",
+                "matched_string": "* use opencv_dump_config=1 environment variable for details      *",
+                "confidence": 0.68
+              }
+            ]
+          }
+        },
+        {
+          "component": "Prop-Types@15.x",
+          "ecosystem": "native",
+          "confidence": 0.62,
+          "license": "MIT",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 1,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libsearchapp-arcadia.so",
+            "confidence_score": "62.0%",
+            "matched_patterns": [
+              {
+                "pattern": "arrayof",
+                "matched_string": "int cv::buildopticalflowpyramid(inputarray, outputarrayofarrays, size, int, bool, int, int, bool)",
+                "confidence": 0.6000000000000001
+              }
+            ]
+          }
+        },
+        {
+          "component": "GNU C Compiler and C Libraries",
+          "ecosystem": "native",
+          "confidence": 0.58,
+          "license": "GCC-exception-3.1",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 1,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libsearchapp-arcadia.so",
+            "confidence_score": "58.0%",
+            "matched_patterns": [
+              {
+                "pattern": "__cxxabiv1",
+                "matched_string": "n10__cxxabiv116__enum_type_infoe",
+                "confidence": 0.5599999999999999
+              }
+            ]
+          }
+        }
+      ],
+      "analysis_time": 1.076,
+      "features_extracted": 31499,
+      "confidence_threshold": 0.5,
+      "error": null,
+      "timestamp": "2026-12-01T01:42:50.274345",
+      "summary": {
+        "total_matches": 10,
+        "high_confidence_matches": 3,
+        "unique_components": 10,
+        "licenses": [
+          "MIT",
+          "GCC-exception-3.1",
+          "BSD-3-Clause",
+          "Apache-2.0"
+        ]
+      }
+    },
+    "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libsurface_util_jni.so": {
+      "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libsurface_util_jni.so",
+      "file_size": 4896,
+      "file_type": "binary",
+      "matches": [],
+      "analysis_time": 0.012,
+      "features_extracted": 62,
+      "confidence_threshold": 0.5,
+      "error": null,
+      "timestamp": "2026-12-01T01:42:50.427098",
+      "summary": {
+        "total_matches": 0,
+        "high_confidence_matches": 0,
+        "unique_components": 0,
+        "licenses": []
+      }
+    },
+    "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libyandexbrowser.so": {
+      "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libyandexbrowser.so",
+      "file_size": 0,
+      "file_type": "unknown",
+      "matches": [],
+      "analysis_time": 0.0,
+      "features_extracted": 0,
+      "confidence_threshold": 0.0,
+      "error": "File skipped (155.9MB) - use --include-large to analyze",
+      "timestamp": "2026-12-01T01:42:50.437553",
+      "summary": {
+        "total_matches": 0,
+        "high_confidence_matches": 0,
+        "unique_components": 0,
+        "licenses": []
+      }
+    },
+    "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libquarkenstein_daemons.so": {
+      "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libquarkenstein_daemons.so",
+      "file_size": 16628960,
+      "file_type": "binary",
+      "matches": [
+        {
+          "component": "OpenSSL@1.0.0-3.0.x",
+          "ecosystem": "native",
+          "confidence": 1.0,
+          "license": "Apache-2.0",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 32,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libquarkenstein_daemons.so",
+            "confidence_score": "100.0%",
+            "matched_patterns": [
+              {
+                "pattern": "x509_name_oneline",
+                "matched_string": "x509_name_oneline",
+                "confidence": 0.95
+              },
+              {
+                "pattern": "openssl_init_crypto",
+                "matched_string": "openssl_init_crypto",
+                "confidence": 0.95
+              },
+              {
+                "pattern": "openssl_init_crypto",
+                "matched_string": "openssl_init_crypto",
+                "confidence": 0.93
+              },
+              {
+                "pattern": "ssl_new",
+                "matched_string": "ssl_new",
+                "confidence": 0.9
+              },
+              {
+                "pattern": "bn_ctx_new",
+                "matched_string": "bn_ctx_new",
+                "confidence": 0.9
+              },
+              {
+                "pattern": "ec_key_new",
+                "matched_string": "ec_key_new",
+                "confidence": 0.9
+              },
+              {
+                "pattern": "rand_bytes",
+                "matched_string": "rand_bytes",
+                "confidence": 0.9
+              },
+              {
+                "pattern": "pkcs7_sign",
+                "matched_string": "pkcs7_sign",
+                "confidence": 0.9
+              },
+              {
+                "pattern": "engine_init",
+                "matched_string": "engine_init",
+                "confidence": 0.9
+              },
+              {
+                "pattern": "pem_read_bio",
+                "matched_string": "pem_read_bio",
+                "confidence": 0.9
+              },
+              {
+                "pattern": "pkcs7_verify",
+                "matched_string": "pkcs7_verify",
+                "confidence": 0.9
+              },
+              {
+                "pattern": "evp_pkey_sign",
+                "matched_string": "evp_pkey_sign",
+                "confidence": 0.9
+              },
+              {
+                "pattern": "x509_store_new",
+                "matched_string": "x509_store_new",
+                "confidence": 0.9
+              },
+              {
+                "pattern": "evp_pkey_verify",
+                "matched_string": "evp_pkey_verify",
+                "confidence": 0.9
+              },
+              {
+                "pattern": "x509_verify_cert",
+                "matched_string": "x509_verify_cert",
+                "confidence": 0.9
+              },
+              {
+                "pattern": "evp_pkey_encrypt",
+                "matched_string": "evp_pkey_encrypt",
+                "confidence": 0.9
+              },
+              {
+                "pattern": "evp_pkey_decrypt",
+                "matched_string": "evp_pkey_decrypt",
+                "confidence": 0.9
+              },
+              {
+                "pattern": "x509_verify_cert",
+                "matched_string": "x509_verify_cert",
+                "confidence": 0.88
+              },
+              {
+                "pattern": "x509_store_ctx_new",
+                "matched_string": "x509_store_ctx_new",
+                "confidence": 0.88
+              },
+              {
+                "pattern": "ec_key_generate_key",
+                "matched_string": "ec_key_generate_key",
+                "confidence": 0.88
+              }
+            ]
+          }
+        },
+        {
+          "component": "Opus",
+          "ecosystem": "native",
+          "confidence": 0.9,
+          "license": "BSD-3-Clause",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 6,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libquarkenstein_daemons.so",
+            "confidence_score": "90.0%",
+            "matched_patterns": [
+              {
+                "pattern": "assertion failed: (opus_custom_decoder_ctl(celt_dec, 4028)) == opus_ok",
+                "matched_string": "assertion failed: (opus_custom_decoder_ctl(celt_dec, 4028)) == opus_ok",
+                "confidence": 0.9
+              },
+              {
+                "pattern": "assertion failed: st->mode == mode_hybrid || curr_bandwidth == opus_bandwidth_wideband",
+                "matched_string": "assertion failed: st->mode == mode_hybrid || curr_bandwidth == opus_bandwidth_wideband",
+                "confidence": 0.9
+              },
+              {
+                "pattern": "opus_decode",
+                "matched_string": "/place/sandbox-data/tasks/5/3/4708206635/__fuse/mount_path_e5815f03-0b7c-41b6-ae9f-edc90b3d159b/contrib/libs/opus/src/opus_decoder.c",
+                "confidence": 0.7200000000000001
+              },
+              {
+                "pattern": "opus_encode",
+                "matched_string": "/place/sandbox-data/tasks/5/3/4708206635/__fuse/mount_path_e5815f03-0b7c-41b6-ae9f-edc90b3d159b/contrib/libs/opus/src/opus_encoder.c",
+                "confidence": 0.7200000000000001
+              },
+              {
+                "pattern": "opus_decoder_create",
+                "matched_string": "opus_decoder_create() failed with error=",
+                "confidence": 0.7200000000000001
+              },
+              {
+                "pattern": "opus_encoder_create",
+                "matched_string": "opus_encoder_create()",
+                "confidence": 0.7200000000000001
+              }
+            ]
+          }
+        },
+        {
+          "component": "TensorFlow-Native@2.0",
+          "ecosystem": "native",
+          "confidence": 0.882,
+          "license": "Apache-2.0",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 5,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libquarkenstein_daemons.so",
+            "confidence_score": "88.2%",
+            "matched_patterns": [
+              {
+                "pattern": "relu",
+                "matched_string": "relu",
+                "confidence": 0.85
+              },
+              {
+                "pattern": "conv2d",
+                "matched_string": "conv2d",
+                "confidence": 0.85
+              },
+              {
+                "pattern": "conv2d",
+                "matched_string": "conv2d",
+                "confidence": 0.85
+              },
+              {
+                "pattern": "matmul",
+                "matched_string": "dynamically-quantized-matmul",
+                "confidence": 0.68
+              },
+              {
+                "pattern": "maxpool",
+                "matched_string": "<maxpool1d>",
+                "confidence": 0.68
+              }
+            ]
+          }
+        },
+        {
+          "component": "wolfSSL@5.5.0",
+          "ecosystem": "native",
+          "confidence": 0.88,
+          "license": "GPL-2.0",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 4,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libquarkenstein_daemons.so",
+            "confidence_score": "88.0%",
+            "matched_patterns": [
+              {
+                "pattern": "brainpoolp160r1",
+                "matched_string": "brainpoolp160r1",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "brainpoolp192r1",
+                "matched_string": "brainpoolp192r1",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "brainpoolp224r1",
+                "matched_string": "brainpoolp224r1",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "brainpoolp320r1",
+                "matched_string": "brainpoolp320r1",
+                "confidence": 0.8
+              }
+            ]
+          }
+        },
+        {
+          "component": "WebP",
+          "ecosystem": "native",
+          "confidence": 0.82,
+          "license": "BSD-3-Clause",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 1,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libquarkenstein_daemons.so",
+            "confidence_score": "82.0%",
+            "matched_patterns": [
+              {
+                "pattern": "!\"#$%&'()*+,-./0123456789:;<=>?@abcdefghijklmnopqrstuvwxyz[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+                "matched_string": "!\"#$%&'()*+,-./0123456789:;<=>?@abcdefghijklmnopqrstuvwxyz[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+                "confidence": 0.8
+              }
+            ]
+          }
+        },
+        {
+          "component": "PyTorch-Native@2.0",
+          "ecosystem": "native",
+          "confidence": 0.74,
+          "license": "BSD-3-Clause",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 1,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libquarkenstein_daemons.so",
+            "confidence_score": "74.0%",
+            "matched_patterns": [
+              {
+                "pattern": "_metadata",
+                "matched_string": "\"music_metadata\":",
+                "confidence": 0.7200000000000001
+              }
+            ]
+          }
+        },
+        {
+          "component": "SafeTensors-PyTorch@2.0",
+          "ecosystem": "native",
+          "confidence": 0.74,
+          "license": "Apache-2.0",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 1,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libquarkenstein_daemons.so",
+            "confidence_score": "74.0%",
+            "matched_patterns": [
+              {
+                "pattern": "features.",
+                "matched_string": "/place/sandbox-data/tasks/5/7/4761296775/__fuse/mount_path_44b659e8-b31d-45e1-9c18-af1b676020f2/voicetech/spotter/counteractivation/library/compress_features/compress_features.cpp",
+                "confidence": 0.7200000000000001
+              }
+            ]
+          }
+        },
+        {
+          "component": "GLib@2.0.0-2.x",
+          "ecosystem": "native",
+          "confidence": 0.72,
+          "license": "LGPL-2.1+",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 2,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libquarkenstein_daemons.so",
+            "confidence_score": "72.0%",
+            "matched_patterns": [
+              {
+                "pattern": "g_type_",
+                "matched_string": "asn1_string_type_new",
+                "confidence": 0.7200000000000001
+              },
+              {
+                "pattern": "g_critical",
+                "matched_string": "#onboarding_starting_critical_updateh",
+                "confidence": 0.6400000000000001
+              }
+            ]
+          }
+        },
+        {
+          "component": "libunwind",
+          "ecosystem": "native",
+          "confidence": 0.72,
+          "license": "MIT",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 2,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libquarkenstein_daemons.so",
+            "confidence_score": "72.0%",
+            "matched_patterns": [
+              {
+                "pattern": "_unwind_resume",
+                "matched_string": "_unwind_resume",
+                "confidence": 0.8
+              },
+              {
+                "pattern": "libunwind",
+                "matched_string": "libunwind: %s - %s",
+                "confidence": 0.5599999999999999
+              }
+            ]
+          }
+        },
+        {
+          "component": "GNU C Compiler and C Libraries",
+          "ecosystem": "native",
+          "confidence": 0.58,
+          "license": "GCC-exception-3.1",
+          "match_type": "string",
+          "evidence": {
+            "signatures_matched": 1,
+            "match_method": "direct string matching",
+            "file_path": "/home/red/Documents/Politex/projects/TRIPO/lab4/YandexStart/analysis/native_libs/arm64-v8a/libquarkenstein_daemons.so",
+            "confidence_score": "58.0%",
+            "matched_patterns": [
+              {
+                "pattern": "__cxxabiv1",
+                "matched_string": "n10__cxxabiv116__shim_type_infoe",
+                "confidence": 0.5599999999999999
+              }
+            ]
+          }
+        }
+      ],
+      "analysis_time": 1.306,
+      "features_extracted": 63898,
+      "confidence_threshold": 0.5,
+      "error": null,
+      "timestamp": "2026-12-01T01:42:53.901803",
+      "summary": {
+        "total_matches": 10,
+        "high_confidence_matches": 5,
+        "unique_components": 10,
+        "licenses": [
+          "GCC-exception-3.1",
+          "GPL-2.0",
+          "MIT",
+          "Apache-2.0",
+          "LGPL-2.1+",
+          "BSD-3-Clause"
+        ]
+      }
+    }
+  },
+  "summary": {
+    "total_files": 19,
+    "successful_files": 18,
+    "failed_files": 1,
+    "total_time": 3.348,
+    "timestamp": "2026-12-01T01:42:53.903930",
+    "all_components": [
+      "Expat",
+      "GLib@2.0.0-2.x",
+      "GNU C Compiler and C Libraries",
+      "OpenCV@3.2.0",
+      "OpenSSL@1.0.0-3.0.x",
+      "Opus",
+      "PCRE2",
+      "Prop-Types@15.x",
+      "PyTorch-Native@2.0",
+      "SafeTensors-PyTorch@2.0",
+      "TensorFlow Lite",
+      "TensorFlow-Native@2.0",
+      "WebP",
+      "libunwind",
+      "wolfSSL@5.5.0"
+    ],
+    "all_licenses": [
+      "Apache-2.0",
+      "BSD-3-Clause",
+      "GCC-exception-3.1",
+      "GPL-2.0",
+      "LGPL-2.1+",
+      "MIT"
+    ],
+    "component_frequency": {
+      "GNU C Compiler and C Libraries": 12,
+      "libunwind": 12,
+      "TensorFlow-Native@2.0": 5,
+      "SafeTensors-PyTorch@2.0": 4,
+      "PyTorch-Native@2.0": 3,
+      "TensorFlow Lite": 2,
+      "WebP": 2,
+      "Expat": 1,
+      "OpenCV@3.2.0": 1,
+      "PCRE2": 1,
+      "Prop-Types@15.x": 1,
+      "GLib@2.0.0-2.x": 1,
+      "wolfSSL@5.5.0": 1,
+      "Opus": 1,
+      "OpenSSL@1.0.0-3.0.x": 1
+    }
+  }
+}
