@@ -189,7 +189,10 @@ int main(int argc, char **argv)
         {
             char *arg = strchr(req, ' ');
             if (arg) *arg++ = 0;
-            exec_command(req, arg, resp, sizeof resp - 1);
+            /* лимит с учётом 16-байтового заголовка туннеля: ep_send_msg
+             * принимает не более TUN_MSG_MAX - TUN_HDR_LEN, иначе молча
+             * отклоняет сообщение (большой dir не отправлялся вовсе) */
+            exec_command(req, arg, resp, sizeof resp - TUN_HDR_LEN);
         }
         printf("Выполнена команда: %s\n", req);
         if (ep_send_msg(&ep, resp, (int)strlen(resp)) != 0) {

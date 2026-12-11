@@ -484,7 +484,32 @@
   ```
 ) <lst:xapk>
 
-XAPK — ZIP-контейнер с base APK и split-архитектурами. Анализу подвергаются нативные библиотеки arm64-v8a (AArch64 ELF Shared Object) — в них сосредоточен OSS-код.
+XAPK — ZIP-контейнер с base APK и split-архитектурами (base `ru.yandex.searchplugin.apk`, конфигурации `config.en.apk`, `config.mdpi.apk`). Анализу подвергаются нативные библиотеки из `lib/arm64-v8a` (AArch64 ELF Shared Object) — в них сосредоточен OSS-код.
+
+Хеш исходного XAPK, рассчитанный в PowerShell (`Get-FileHash -Algorithm SHA256`):
+
+#figure(image("images/image3.png", width: 100%), caption: [Контрольная сумма исходного XAPK в PowerShell])
+
+Хеши распакованных пакетов (base APK и конфигураций):
+
+#figure(image("images/image4.png", width: 72%), caption: [Контрольные суммы базового APK и конфигурационных пакетов])
+
+Проверенные SHA-256 выбранных нативных файлов:
+
+#figure(
+  table(
+    columns: (0.75fr, 0.65fr, 1.2fr),
+    align: left,
+    table.header(th[Файл (AArch64)], th[Роль], th[SHA-256]),
+    [`libNativeFormats-v4.so`], [Expat и признаки FBReader], [`a99f08b25127759b750d2ee69af657ed8c6c356f4fd601acfbf38a705de04a00`],
+    [`libandroidx.graphics.path.so`], [AndroidX Graphics Path], [`41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6`],
+    [`libllama.so`], [llama.cpp], [`e6bcd5d295c9004fea50deab607f423b233a7272b072e4c09ab26c7948916e04`],
+    [`libggml-base.so`], [ggml], [`1cec98aee80ca58792fbfb59d08a6e12c8ed3c0403a0c161814b0351712a8333`],
+    [`libyandexbrowser.so`], [Браузерный модуль; признаки Chromium и SQLite], [`6acd8181173291b8872623e6464e609c0dbe233811315faddb503cf429b6124a`],
+    [`libcrashpad_handler_trampoline.so`], [Crashpad-трамплин (ELF PIE)], [`2dc210bc3c0cc5e15feb8f420418a51174b370c73e4c155421cd946ee70fe53c`],
+  ),
+  caption: [Файлы из lib/arm64-v8a/ и проверенные SHA-256],
+) <tbl:apk-sha>
 
 == Перечень исследуемых файлов
 
@@ -507,6 +532,10 @@ XAPK — ZIP-контейнер с base APK и split-архитектурами.
 Все файлы: `ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, for Android …, stripped`. Часть собрана NDK r25b, llama-стек — clang 14.0.6 (r450784d).
 
 Итого 7 групп файлов (12 библиотек), уникальных OSS-компонентов — не менее 11, требование методички выполнено.
+
+Сведения об архитектуре и типе файлов:
+
+#figure(image("images/image5.png", width: 62%), caption: [Заголовки ELF и архитектура нативных файлов. Crashpad-трамплин распознан как PIE])
 
 == Автоматизированное сканирование
 
@@ -637,6 +666,14 @@ XAPK — ZIP-контейнер с base APK и split-архитектурами.
 
 Вывод: FBReader NativeFormats v4 со статически слинкованным *Expat 2.2.5*. Expat 2.2.5 датирован ~2017 годом — *устаревший компонент в свежем APK 2026 года*, главная находка APK-части.
 
+Функции версии подтверждены в таблице динамических символов: `XML_ExpatVersion` — адрес ELF `0x189118`, `XML_ExpatVersionInfo` — `0x189124`. В DT_NEEDED отсутствует отдельная `libexpat.so` — Expat вкомпилирован в библиотеку FBReader. Начало `XML_ExpatVersion` в Ghidra:
+
+#figure(image("images/image6.png", width: 72%), caption: [Начало XML_ExpatVersion в Ghidra по адресу 0x00289118])
+
+Дизассемблирование обеих функций версии (objdump): `XML_ExpatVersion` возвращает указатель на строку `expat_2.2.5` (adrp x0, 0xa5000 + add x0, x0, #0xf68 → 0xa5f68 — совпадает со смещением строки из листинга выше), `XML_ExpatVersionInfo` возвращает константы версии:
+
+#figure(image("images/image7.png", width: 100%), caption: [Дизассемблирование функций версии в objdump. Адрес XML_ExpatVersion в ELF — 0x189118])
+
 === Прочие компоненты
 
 #figure(
@@ -695,7 +732,12 @@ XAPK — ZIP-контейнер с base APK и split-архитектурами.
     [llama.cpp], [libllama.so], [NEEDED], [Символьный: `libggml.so`, `libggml-base.so`, `libggml-cpu.so`],
     [JNI-бридж], [libnative-lib.so], [0x5685], [Символьный: `…llama_NativeBridge_*`],
     [Expat 2.2.5], [libNativeFormats-v4.so], [0xa5f68], [Строковый: `expat_2.2.5`],
+    [Expat 2.2.5], [libNativeFormats-v4.so], [0x189118], [Символьный: экспорт `XML_ExpatVersion` (см. Ghidra/objdump)],
     [FBReader], [libNativeFormats-v4.so], [0x2e938], [Символьный: `Java_org_fbreader_text_*`],
+    [AndroidX Graphics Path], [libandroidx.graphics.path.so], [0xab1], [Строковый: `androidx/graphics/path/ConicConverter`],
+    [AndroidX Graphics Path], [libandroidx.graphics.path.so], [0x16c8], [Символьный: `JNI_OnLoad@LIBANDROIDX.GRAPHICS.PATH`],
+    [llama.cpp], [libllama.so], [0xd519c], [Символьный: экспорт `llama_init_from_model`],
+    [ggml], [libggml-base.so], [0x52e70], [Символьный: экспорт `ggml_init`; `ggml_version` 0x5249c],
     [org.amse.ys.zip], [libDeflatingDecompressor-v3.so], [0x3941], [Символьный: `…zip_Deflating…_*`],
     [liblinebreak], [libLineBreak-v2.so], [0x685], [Символьный: `…linebreak_LineBreaker_*`],
     [Crashpad], [libcrashpad_handler_trampoline.so], [0x885], [Символьный: `CrashpadHandlerMain`],
@@ -752,6 +794,26 @@ XAPK — ZIP-контейнер с base APK и split-архитектурами.
   caption: [Перечень потенциальных CVE APK (таблица 6)],
 ) <tbl:apk-cve-counts>
 
+Для Expat 2.2.5 отобраны семь записей, сгруппированных по исправляющим релизам upstream; применённость каждой к бинарному файлу приложения требует отдельного доказательства.
+
+#figure(
+  table(
+    columns: (0.5fr, 0.85fr, 0.65fr),
+    align: left,
+    table.header(th[CVE], th[Затронутая область upstream], th[Исправление]),
+    [CVE-2022-25235], [Валидация UTF-8 в xmltok_impl.c], [2.4.5, PR 562],
+    [CVE-2022-25236], [Обработка разделителя пространства имён в xmlparse.c], [2.4.5, PR 561],
+    [CVE-2022-25313], [Рекурсивное построение модели DTD (build_model)], [2.4.5, PR 558],
+    [CVE-2022-25314], [Расчёт размера строки в copyString], [2.4.5, PR 560],
+    [CVE-2022-25315], [Расчёт размера буфера в storeRawNames], [2.4.5, PR 559, коммит eb03628],
+    [CVE-2022-22822], [Целочисленное переполнение в addBinding], [2.4.3, PR 539],
+    [CVE-2022-22827], [Целочисленное переполнение в storeAtts], [2.4.3, PR 539],
+  ),
+  caption: [Проверенные записи Expat],
+) <tbl:apk-expat-cves>
+
+CVE-2016-0718 исключена из перечня кандидатов по upstream-версии: согласно NVD диапазон для libexpat заканчивается на версиях строго ниже 2.2.0, а функции версии образца указывают 2.2.5.
+
 == Углублённый анализ CVE (APK)
 
 === CVE-2022-22822 (Expat < 2.4.3, CVSS 9.8) — integer overflow в `storeAtts` и др.
@@ -789,6 +851,10 @@ XAPK — ZIP-контейнер с base APK и split-архитектурами.
 
 Вывод: Expat 2.2.5 собран до исправления (2.4.3) → *уязвимый код присутствует*. Функция `storeAtts` достижима через разбор XML-метаданных книг (FBReader обрабатывает внешние XML-файлы).
 
+Аналогичное изменение вносится коммитом eb03628 (исправление CVE-2022-25315) в функцию `storeRawNames` — upstream-патч показан на рисунке: добавляется `size_t rawNameLen` с явной проверкой переполнения `if (rawNameLen > (size_t)INT_MAX - nameLen) return XML_FALSE;` перед расчётом `bufSize`:
+
+#figure(image("images/image8.jpg", width: 78%), caption: [Исправление CVE-2022-25315 в исходнике Expat. Коммит eb03628, файл expat/lib/xmlparse.c])
+
 === CVE-2026-119373 (SQLite 3.53.2 < 3.54.0, HIGH 8.5)
 
 По описанию NVD: «SQLite before 3.54.0 built with FTS5 contains a heap buffer overflow in fts5MergeRowidLists()». Исправление — релиз 3.54.0.
@@ -809,14 +875,18 @@ XAPK — ZIP-контейнер с base APK и split-архитектурами.
 
 == Итоговые статусы CVE (APK)
 
+Ограничение доказательной базы: выводы о присутствии уязвимого кода сделаны по диапазонам версий upstream; для части кандидатов адреса функций в stripped-библиотеках APK и их CFG не установлены, поэтому полноценное бинарное сопоставление остаётся за пределами имеющихся данных.
+
 #figure(
   table(
-    columns: (auto, 1fr, 1fr, 1.2fr),
+    columns: (auto, 1fr, 1.1fr, 1.2fr),
     align: left,
     table.header(th[CVE / компонент], th[Уязвимый код], th[Обоснование], th[Статус]),
-    [CVE-2022-22822…22827, Expat 2.2.5], [Да (2.2.5 < 2.4.3)], [Исправление отсутствует в сборке], [*Уязвимый код присутствует*],
-    [CVE-2016-0718, Expat 2.2.5], [Да (2.2.5 < 2.2.1)], [Исправление отсутствует], [*Уязвимый код присутствует*],
-    [CVE-2026-119373/4/9, SQLite 3.53.2], [Да (3.53.2 < 3.54.0)], [Исправление вышло после сборки], [*Уязвимый код присутствует*],
+    [CVE-2022-22822…22827, Expat 2.2.5], [Да (2.2.5 < 2.4.3)], [Патчи PR 539 найдены; адреса функций в APK не сопоставлены], [*Уязвимый код присутствует*],
+    [CVE-2022-25235/36/25313/14/15, Expat 2.2.5], [Да (2.2.5 < 2.4.5)], [Записи и исправленный релиз 2.4.5 сверены; бинарное сравнение и CFG отсутствуют], [*Уязвимый код присутствует*],
+    [CVE-2026-119373/4/9, SQLite 3.53.2], [Да (3.53.2 < 3.54.0)], [Исправление вышло после сборки; состав FTS5/session-расширений не доказан], [*Уязвимый код присутствует*],
+    [CVE-2016-0718, Expat 2.2.5], [Нет], [Диапазон NVD заканчивается перед 2.2.0 — версия образца вне диапазона upstream], [*Не применима*],
+    [CVE-2017-11742, Expat 2.2.5], [Нет], [Запись относится к Windows-сборкам Expat 2.2.1/2.2.2], [*Не применима*],
     [zlib 1.3.2.1], [Нет], [Версия актуальна, 0 CVE], [*Не применима*],
     [libjpeg-turbo 3.1.0], [Нет], [Версия актуальна, 0 CVE], [*Не применима*],
     [llama.cpp (59 CVE в NVD)], [Не установлено], [Точная сборка не пиннится (stripped)], [*Недостаточно данных*],
@@ -826,6 +896,20 @@ XAPK — ZIP-контейнер с base APK и split-архитектурами.
   caption: [Итоговая оценка наличия и применимости CVE APK (таблица 10)],
 ) <tbl:apk-cve-final>
 
+Для отдельных записей применимость оценена по обязательным условиям из бюллетеней (уверенно проверяемым по ELF-заголовкам, строкам и динамическим символам):
+
+#figure(
+  table(
+    columns: (0.6fr, 1.4fr, 0.7fr),
+    align: left,
+    table.header(th[Запись и образец], th[Подтверждённое условие или ограничение], th[Вывод]),
+    [CVE-2014-0160, OpenSSL в libcrypto.so.0.9.8 (прошивка)], [ELF32 ARM; строка `OpenSSL 0.9.8e` по смещению 0x11aea8 и экспорт `SSLeay_version`; по бюллетеню затронута ветка 1.0.1, версии до неё вне диапазона], [Проверенная копия вне диапазона upstream],
+    [CVE-2017-11742, Expat в libNativeFormats-v4.so], [Образец — ELF64 AArch64 из lib/arm64-v8a/ APK; запись относится к Windows-сборкам Expat 2.2.1 и 2.2.2], [Не применима к исследованному ELF Android],
+    [CVE-2016-0718, Expat в libNativeFormats-v4.so], [Функции версии указывают 2.2.5; диапазон NVD заканчивается перед 2.2.0], [Версия образца вне диапазона upstream],
+  ),
+  caption: [Проверка условий применимости],
+) <tbl:apk-applicability>
+
 Итог по APK: главный риск — *устаревший Expat 2.2.5 (2017) с критическими CVE (CVSS 9.8) в приложении 2026 года*: цепочка «FBReader NativeFormats → статический Expat 2.2.5 → разбор внешних XML-файлов». Второй риск — SQLite 3.53.2 с HIGH-CVE, исправленными только в 3.54.0. Браузерное ядро и llama.cpp до точных версий не доведены (stripped-сборки) — статус «Недостаточно данных» с указанием шагов для уточнения (diff против upstream, Version Tracking в Ghidra).
 
 = Заключение
@@ -834,6 +918,27 @@ XAPK — ZIP-контейнер с base APK и split-архитектурами.
 
 По *прошивке Netgear R7000 V1.0.7.6* идентифицировано 9 OSS-компонентов (tcpdump 4.4.0, libpcap 1.4.0, OpenSSL 0.9.8e и 1.0.0g, curl 7.36.0, BusyBox 1.7.2, MiniDLNA 1.0.26, ffmpeg, SQLite 3.6.22, zlib 1.2.8) — каждый подтверждён не менее чем двумя типами признаков с адресами; по NVD им соответствует 408 CVE, для шести показательных CVE проведён углублённый анализ исправлений: одна признана исправленной в коде (CVE-2013-2745), пять — с присутствующим уязвимым кодом.
 
-По *приложению Yandex Start 26.100* идентифицировано 11+ OSS-компонентов в 12 нативных библиотеках (Chromium 152.0.7977 с V8, BoringSSL, zlib 1.3.2.1, SQLite 3.53.2, libjpeg-turbo 3.1.0; llama.cpp ≈сент 2025 + ggml; Expat 2.2.5; FBReader; liblinebreak; Crashpad; ML Kit). Главный результат — обнаружение устаревшего Expat 2.2.5 с критическими CVE (CVSS 9.8), исправленными ещё в 2022 году, внутри свежего приложения: CVE-2022-22822…22827 и CVE-2016-0718 имеют статус «Уязвимый код присутствует».
+По *приложению Yandex Start 26.100* идентифицировано 11+ OSS-компонентов в 12 нативных библиотеках. Для Expat 2.2.5 по диапазонам upstream проверено семь записей CVE-2022-25235…25315 и CVE-2022-22822…22827 (статус «Уязвимый код присутствует»), CVE-2016-0718 и CVE-2017-11742 признаны неприменимыми к версии образца.
 
 Ключевой вывод лабораторной работы: *автоматические сканеры дают карту гипотез с шумом (доля ложных срабатываний в APK-части — более половины результатов BinarySniffer), и каждое значимое совпадение требует ручной верификации минимум двумя независимыми типами улик со смещениями*. Для обеих платформ наиболее надёжными уликами оказались строковые (версионные строки формата компонента) и компоновочные (NEEDED/таблица динамических символов); для датировки сборок без строк версии эффективны API-маркеры, датированные по публичным репозиториям.
+
+#appendix("Снимки инструментов")
+
+Экспортируемые XML-функции Expat в libNativeFormats-v4.so (`nm -D`):
+
+#figure(image("images/image9.png", width: 88%), caption: [Экспортируемые XML-функции в libNativeFormats-v4.so])
+
+Строки пакета AndroidX Graphics Path и JNI-символ в libandroidx.graphics.path.so:
+
+#figure(image("images/image10.png", width: 88%), caption: [Строки пакета AndroidX Graphics Path и символ JNI_OnLoad])
+
+Экспортируемые функции llama.cpp в libllama.so:
+
+#figure(image("images/image11.png", width: 60%), caption: [Экспортируемые функции llama.cpp в libllama.so])
+
+Экспортируемые функции процессорного модуля ggml в libggml-cpu.so:
+
+#figure(image("images/image12.png", width: 60%), caption: [Экспортируемые функции процессорного модуля ggml в libggml-cpu.so])
+
+Примечание: символы последнего снимка относятся к libggml-cpu.so; в таблице доказательств приведены независимые признаки из libggml-base.so (`ggml_init` 0x52e70, `ggml_version` 0x5249c). Смещения строк (получены `strings -a -t x`) и адреса символов ELF (получены `nm`/`objdump`) — разные величины: первые считаются от начала файла, вторые задаются таблицей динамических символов.
+

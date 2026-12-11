@@ -110,9 +110,11 @@ int main(int argc, char **argv)
             break;
         }
 
-        /* результат <- от жертвы (в Echo Request) */
+        /* результат <- от жертвы (в Echo Request).
+         * Таймаут с запасом: большой dir - сотни чанков в режиме
+         * stop-and-wait, каждая потеря ACK стоит 1 с ретрансмиссии. */
         {
-            int n = ep_recv_msg(&ep, resp, TUN_MSG_MAX, 15000);
+            int n = ep_recv_msg(&ep, resp, TUN_MSG_MAX, 60000);
             if (n == -2) {
                 printf("Жертва закрыла сеанс.\n");
                 break;
